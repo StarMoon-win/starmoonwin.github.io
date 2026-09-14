@@ -1,0 +1,529 @@
+/* ===== 全局重置 & 字体 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0c0e14;
+    background-image: radial-gradient(circle at 20% 30%, #1a1f2e, #050608 90%);
+    padding: 20px;
+}
+
+/* ===== 键盘焦点可见（可访问性） ===== */
+:focus-visible {
+    outline: 2px solid #6ab0fe;
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+/* ===== 主容器卡片 ===== */
+.card {
+    max-width: 860px;
+    width: 100%;
+    background: rgba(16, 22, 34, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 48px;
+    padding: 40px 35px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 60px rgba(0, 180, 255, 0.02);
+}
+
+/* ===== 子区块错落淡入 ===== */
+.card > * {
+    animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.card > *:nth-child(1) { animation-delay: 0.04s; }
+.card > *:nth-child(2) { animation-delay: 0.10s; }
+.card > *:nth-child(3) { animation-delay: 0.16s; }
+.card > *:nth-child(4) { animation-delay: 0.22s; }
+.card > *:nth-child(5) { animation-delay: 0.28s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== 顶部头像 & ID ===== */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 28px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 0 40px rgba(45, 156, 219, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+}
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.id-group h1 {
+    color: #eef5ff;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+.id-group h1 .highlight {
+    background: linear-gradient(135deg, #6ab0fe, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #8fc0ff;
+}
+
+.alias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 6px;
+}
+.alias span {
+    color: #93a5c4;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+.alias span::before {
+    content: "✦ ";
+    color: #5d80a6;
+}
+
+/* ===== 通用区块标题 ===== */
+.games-section {
+    margin-bottom: 35px;
+}
+.section-label {
+    color: #7d9cbe;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent);
+}
+
+/* ===== 游戏偏好 ===== */
+.game-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.game-card {
+    padding: 20px 22px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform 0.3s ease, background 0.3s ease,
+                border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.game-card:hover {
+    transform: translateY(-4px);
+}
+
+.game-mc {
+    border-left: 4px solid #4ade80;
+}
+.game-mc:hover {
+    background: rgba(74, 222, 128, 0.05);
+    border-color: #4ade80;
+    box-shadow: 0 10px 30px rgba(74, 222, 128, 0.08);
+}
+.game-mc .g-icon { color: #4ade80; }
+.game-mc .g-tag { background: rgba(74, 222, 128, 0.12); color: #9ff0b8; }
+
+.game-cs {
+    border-left: 4px solid #fb923c;
+}
+.game-cs:hover {
+    background: rgba(251, 146, 60, 0.05);
+    border-color: #fb923c;
+    box-shadow: 0 10px 30px rgba(251, 146, 60, 0.08);
+}
+.game-cs .g-icon { color: #fb923c; }
+.game-cs .g-tag { background: rgba(251, 146, 60, 0.12); color: #fdc48a; }
+
+.game-card .g-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.game-card .g-icon {
+    font-size: 28px;
+}
+.game-card .g-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #e8f0fa;
+}
+.game-card .g-desc {
+    color: #a8bcd6;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+.game-card .g-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.game-card .g-tag {
+    padding: 2px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ===== MC服务器状态卡片 ===== */
+.server-card {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 24px;
+    padding: 20px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.server-actions {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.btn-mc {
+    padding: 12px 30px;
+    background: #2d6b2d;
+    border: none;
+    border-radius: 40px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    text-shadow: 0 2px 0 #1a3f1a;
+    box-shadow: 0 5px 0 #1a3f1a;
+    cursor: pointer;
+    transition: background 0.15s linear, transform 0.08s linear, box-shadow 0.08s linear;
+    white-space: nowrap;
+    min-width: 160px;
+}
+.btn-mc:hover:not(:disabled) {
+    background: #3a8a3a;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #1a3f1a;
+}
+.btn-mc:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #1a3f1a;
+}
+.btn-mc:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.status-panel {
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.status-hint {
+    color: #86a886;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.status-badge {
+    display: inline-block;
+    align-self: center;
+    padding: 4px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.status-online {
+    background: #1a5a1a;
+    color: #a6ffa6;
+    border: 1px solid #5f9f5f;
+}
+.status-offline {
+    background: #5a1a1a;
+    color: #ffabab;
+    border: 1px solid #9f5f5f;
+}
+
+.status-sub {
+    color: #c08a8a;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.player-count {
+    font-size: 32px;
+    font-weight: 900;
+    color: #7cfc9e;
+    text-shadow: 0 0 30px rgba(124, 252, 158, 0.3);
+}
+.player-count span {
+    font-size: 18px;
+    color: #98a898;
+}
+.player-count__caption {
+    color: #86a886;
+    font-size: 12px;
+}
+
+.motd-text {
+    color: #b6c4d4;
+    font-style: italic;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+/* 在线玩家列表 */
+.player-list {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.player-list__title {
+    color: #9cba9c;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+.player-list__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+.player-chip {
+    background: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.15);
+    padding: 4px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    color: #b0e0b0;
+    font-family: 'Courier New', monospace;
+}
+.player-empty {
+    color: #86a886;
+    font-size: 13px;
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.server-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    font-size: 12px;
+}
+.server-addr {
+    color: #8fa8c4;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.5px;
+}
+.server-updated {
+    color: #6f8299;
+}
+
+/* ===== 联系区域 ===== */
+.contact-section {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 28px;
+    padding: 22px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+.contact-section .section-label {
+    margin-bottom: 12px;
+}
+
+.contact-noscript {
+    color: #d8b06a;
+    font-size: 13px;
+    padding: 8px 0 12px;
+}
+
+.contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 12px 0;
+}
+.contact-row + .contact-row {
+    border-top: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.contact-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #8fa9c6;
+    font-size: 15px;
+    font-weight: 500;
+    min-width: 60px;
+}
+.contact-label .c-icon {
+    font-size: 20px;
+}
+
+.contact-value {
+    color: #d6e3f2;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-family: 'Courier New', monospace;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 4px 16px;
+    border-radius: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    word-break: break-all;
+    flex: 1;
+    min-width: 150px;
+}
+
+.btn-copy {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #b6c9de;
+    padding: 8px 22px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease,
+                color 0.2s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+.contact-row a.btn-copy {
+    margin-left: auto;
+}
+.btn-copy:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+.btn-copy:active {
+    transform: scale(0.96);
+}
+.btn-copy.copied {
+    background: rgba(74, 222, 128, 0.15);
+    border-color: #4ade80;
+    color: #9ff0b8;
+}
+
+/* ===== 底部 ===== */
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #7a8ea6;
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+.footer-updated {
+    font-size: 10px;
+    color: #67798e;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 900px) {
+    .card { padding: 30px 24px; }
+}
+
+@media (max-width: 650px) {
+    .card { padding: 24px 16px; border-radius: 32px; }
+    .header { flex-direction: column; align-items: center; text-align: center; gap: 15px; }
+    .id-group h1 { font-size: 26px; }
+    .alias { justify-content: center; }
+    .alias span { font-size: 14px; }
+    .game-duo { grid-template-columns: 1fr; gap: 14px; }
+    .game-card { padding: 16px 18px; }
+    .game-card .g-name { font-size: 18px; }
+    .game-card .g-desc { font-size: 13px; }
+    .contact-section { padding: 16px; border-radius: 20px; }
+    .contact-row { gap: 10px 8px; }
+    .contact-label { font-size: 14px; min-width: 40px; }
+    .contact-label .c-icon { font-size: 18px; }
+    .contact-value { font-size: 15px; padding: 6px 12px; min-width: 100px; flex: 1 1 auto; text-align: center; }
+    .btn-copy { padding: 10px 18px; font-size: 14px; min-height: 44px; min-width: 80px; justify-content: center; }
+    .contact-row a.btn-copy { flex: 0 0 auto; }
+    .footer { font-size: 11px; margin-top: 20px; }
+    .btn-mc { width: 100%; }
+    .player-count { font-size: 26px; }
+}
+
+@media (max-width: 400px) {
+    .id-group h1 { font-size: 22px; }
+    .alias span { font-size: 12px; }
+    .contact-value { font-size: 13px; padding: 4px 8px; min-width: 80px; }
+    .btn-copy { padding: 8px 12px; font-size: 12px; min-height: 38px; min-width: 60px; }
+    .game-card .g-name { font-size: 16px; }
+}
+
+/* ===== 尊重系统"减少动态效果"设置 ===== */
+@media (prefers-reduced-motion: reduce) {
+    .card > * {
+        animation: none;
+    }
+    .game-card,
+    .btn-copy,
+    .btn-mc {
+        transition: none;
+    }
+    .game-card:hover {
+        transform: none;
+    }
+}
